@@ -291,9 +291,9 @@ role = st.sidebar.radio("Choose role", ["Admin", "User (Chatbot)"])
 ensure_index()
 
 if role == "Admin":
-    pwd = st.text_input("🔒 Enter Admin Password", type="password")
+    pwd = st.text_input("Enter Admin Password", type="password")
     if pwd == ADMIN_PASSWORD:
-        st.success("✅ Access granted. You can now upload files.")
+        st.success("Access granted. You can now upload files.")
         up = st.file_uploader("Upload PDF/DOCX (or TXT)", type=["pdf", "docx", "txt"])
         if up is not None and st.button("Process & Store"):
             text = extract_text(up) or ""
@@ -338,7 +338,7 @@ elif role == "User (Chatbot)":
 
         # Retrieve and answer
         try:
-            # 👉 Rewrite query if it's vague (page?, source?, etc.)
+            #Rewrite query if it's vague (page?, source?, etc.)
             query_for_embedding = rewrite_query(prompt, st.session_state.messages)
 
             # Use rewritten query for search
